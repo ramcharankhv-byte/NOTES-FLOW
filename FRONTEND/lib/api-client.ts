@@ -35,6 +35,11 @@ apiClient.interceptors.request.use(
   },
 );
 
+// The refresh currently in flight, shared by every request that gets a 401 meanwhile.
+// The backend rotates refresh tokens (each works once), so parallel refreshes would
+// send the same token twice and the second one would fail and log the user out.
+let refreshPromise: Promise<void> | null = null;
+
 // Response interceptor - handle token refresh on 401
 apiClient.interceptors.response.use(
   (response) => response,
@@ -60,22 +65,26 @@ apiClient.interceptors.response.use(
       originalRequest._retry = true;
 
       try {
-        // Call refresh token endpoint
-        const refreshResponse = await axios.post(
-          `${API_BASE_URL}/auth/refresh-token`,
-          {},
-          { withCredentials: true },
-        );
-
-        // Store new token if provided in response
-        if (refreshResponse.data?.data?.accessToken) {
-          localStorage.setItem(
-            "accessToken",
-            refreshResponse.data.data.accessToken,
-          );
+        // Start a refresh only if none is running; otherwise wait for the running one
+        if (!refreshPromise) {
+          refreshPromise = axios
+            .post(`${API_BASE_URL}/auth/refresh-token`, {}, { withCredentials: true })
+            .then((refreshResponse) => {
+              // Store new token if provided in response
+              if (refreshResponse.data?.data?.accessToken) {
+                localStorage.setItem(
+                  "accessToken",
+                  refreshResponse.data.data.accessToken,
+                );
+              }
+            })
+            .finally(() => {
+              refreshPromise = null;
+            });
         }
+        await refreshPromise;
 
-        // Retry original request
+        // Retry original request (request interceptor attaches the new token)
         return apiClient(originalRequest);
       } catch (refreshError) {
         // Refresh failed, redirect to login
