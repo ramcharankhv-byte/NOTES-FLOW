@@ -42,35 +42,31 @@ const registerUser = asyncHandler(async (req, res) => {
 });
 
 const login = asyncHandler(async (req, res) => {
-  try {
-    const { email, password } = req.body;
+  const { email, password } = req.body;
 
-    const { loggedInUser, accessToken, refreshToken } = await loginUser(
-      email,
-      password,
+  const { loggedInUser, accessToken, refreshToken } = await loginUser(
+    email,
+    password,
+  );
+
+  const options = {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: "lax",
+    path: "/",
+  };
+
+  return res
+    .cookie("accessToken", accessToken, options)
+    .cookie("refreshToken", refreshToken, options)
+    .status(202)
+    .json(
+      new ApiResponse(
+        202,
+        { user: loggedInUser, accessToken },
+        "user logged in successfully",
+      ),
     );
-
-    const options = {
-      httpOnly: true,
-      secure: process.env.NODE_ENV === "production",
-      sameSite: "lax",
-      path: "/",
-    };
-
-    return res
-      .cookie("accessToken", accessToken, options)
-      .cookie("refreshToken", refreshToken, options)
-      .status(202)
-      .json(
-        new ApiResponse(
-          202,
-          { user: loggedInUser, accessToken },
-          "user logged in successfully",
-        ),
-      );
-  } catch (err) {
-    console.log(err);
-  }
 });
 
 const logout = asyncHandler(async (req, res) => {
