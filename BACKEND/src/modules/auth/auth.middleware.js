@@ -4,9 +4,9 @@ import { asyncHandler } from "../../utils/asynchandler.js";
 import { ApiError } from "../../utils/api-error.js";
 
 export const verifyJwt = asyncHandler(async (req, res, next) => {
-  const token =
-    req.cookies?.accessToken ||
-    req.headers["authorization"]?.replace("Bearer ", "");
+  // Header only, never a cookie: browsers attach cookies to cross-site requests
+  // automatically (CSRF), but another site cannot set this header for the user
+  const token = req.headers["authorization"]?.replace("Bearer ", "");
 
   if (!token) {
     throw new ApiError(401, "No Access Token Found Unauthorized");
