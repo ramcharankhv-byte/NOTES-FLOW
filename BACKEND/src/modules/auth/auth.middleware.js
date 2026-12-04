@@ -14,7 +14,7 @@ export const verifyJwt = asyncHandler(async (req, res, next) => {
 
   let decodedToken;
   try {
-    decodedToken = jwt.verify(token, process.env.JWT_SECRET);
+    decodedToken = jwt.verify(token, process.env.ACCESS_TOKEN_SECRET);
   } catch {
     throw new ApiError(401, "Invalid Token");
   }

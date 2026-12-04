@@ -94,7 +94,7 @@ export const refreshTokens = async (refreshToken) => {
 
   let decodedToken;
   try {
-    decodedToken = jwt.verify(incomingToken, process.env.JWT_SECRET);
+    decodedToken = jwt.verify(incomingToken, process.env.REFRESH_TOKEN_SECRET);
   } catch {
     throw new ApiError(401, "Invalid or expired refresh token");
   }
