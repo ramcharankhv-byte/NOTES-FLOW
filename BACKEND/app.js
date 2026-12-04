@@ -16,6 +16,9 @@ import { httpLogger } from "./src/middleware/logger.middleware.js";
 
 const app = express();
 
+// Render sits one proxy hop in front of us; trust it so req.ip is the real client IP (rate limiter keys on it)
+app.set("trust proxy", 1);
+
 app.use(secureHeaders);
 app.use(limiter);
 app.use(httpLogger);
