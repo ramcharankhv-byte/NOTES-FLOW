@@ -208,10 +208,12 @@ const googleCallback = asyncHandler(async (req, res) => {
       url: "https://www.googleapis.com/oauth2/v3/userinfo",
     });
 
-    const { sub: googleId, email } = userInfoResponse.data;
+    const { sub: googleId, email, email_verified } = userInfoResponse.data;
 
-    if (!email) {
-      throw new ApiError(400, "Email profile data not provided by Google");
+    // Only trust the email if Google says the user proved they own it,
+    // otherwise anyone could claim an email and get linked to that account
+    if (!email || email_verified !== true) {
+      throw new ApiError(400, "Google account email is missing or not verified");
     }
 
     // Look for existing user profile
