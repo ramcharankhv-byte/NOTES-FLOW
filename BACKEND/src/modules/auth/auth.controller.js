@@ -29,7 +29,6 @@ const registerUser = asyncHandler(async (req, res) => {
   };
 
   return res
-    .cookie("accessToken", accessToken, options)
     .cookie("refreshToken", refreshToken, options)
     .status(201)
     .json(
@@ -57,7 +56,6 @@ const login = asyncHandler(async (req, res) => {
   };
 
   return res
-    .cookie("accessToken", accessToken, options)
     .cookie("refreshToken", refreshToken, options)
     .status(202)
     .json(
@@ -91,6 +89,7 @@ const logout = asyncHandler(async (req, res) => {
 
   return res
     .status(200)
+    // accessToken cookie is no longer issued; clear any left over from older versions
     .clearCookie("accessToken", options)
     .clearCookie("refreshToken", options)
     .json(new ApiResponse(200, "User Logged Out"));
@@ -110,7 +109,6 @@ const refreshAccessToken = asyncHandler(async (req, res) => {
 
   return res
     .status(200)
-    .cookie("accessToken", accessToken, options)
     .cookie("refreshToken", refreshToken, options)
     .json(
       new ApiResponse(
@@ -137,9 +135,7 @@ const getCurrentUser = asyncHandler(async (req, res) => {
     throw new ApiError(404, "User not found");
   }
 
-  const token =
-    req.cookies?.accessToken ||
-    req.headers["authorization"]?.replace("Bearer ", "");
+  const token = req.headers["authorization"]?.replace("Bearer ", "");
 
   return res
     .status(200)
@@ -241,9 +237,7 @@ const googleCallback = asyncHandler(async (req, res) => {
         path: "/",
       };
 
-      res
-        .cookie("accessToken", accessToken, cookieOptions)
-        .cookie("refreshToken", refreshToken, cookieOptions);
+      res.cookie("refreshToken", refreshToken, cookieOptions);
 
       // Redirect to callback page with token in URL as backup
       return res.redirect(
@@ -334,7 +328,6 @@ const completeGoogleSignup = asyncHandler(async (req, res) => {
   };
 
   return res
-    .cookie("accessToken", accessToken, cookieOptions)
     .cookie("refreshToken", refreshToken, cookieOptions)
     .status(201)
     .json(
