@@ -89,10 +89,15 @@ export const refreshTokens = async (refreshToken) => {
   // console.log("incoming token : ", incomingToken);
 
   if (!incomingToken) {
-    throw new ApiError(404, "No refresh token found please relogin");
+    throw new ApiError(401, "No refresh token found please relogin");
   }
 
-  const decodedToken = await jwt.verify(incomingToken, process.env.JWT_SECRET);
+  let decodedToken;
+  try {
+    decodedToken = jwt.verify(incomingToken, process.env.JWT_SECRET);
+  } catch {
+    throw new ApiError(401, "Invalid or expired refresh token");
+  }
 
   // console.log("decoded token :", decodedToken);
 

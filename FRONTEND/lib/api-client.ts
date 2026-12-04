@@ -43,8 +43,20 @@ apiClient.interceptors.response.use(
       _retry?: boolean;
     };
 
+    const url = originalRequest?.url ?? "";
+    // A 401 from these means bad credentials, not an expired session: show the error, don't refresh
+    const isCredentialRequest = [
+      "/auth/login",
+      "/auth/register",
+      "/auth/refresh-token",
+    ].some((path) => url.startsWith(path));
+
     // If 401 and not a retry, attempt to refresh token
-    if (error.response?.status === 401 && !originalRequest._retry) {
+    if (
+      error.response?.status === 401 &&
+      !originalRequest._retry &&
+      !isCredentialRequest
+    ) {
       originalRequest._retry = true;
 
       try {
@@ -70,7 +82,11 @@ apiClient.interceptors.response.use(
         if (typeof window !== "undefined") {
           localStorage.removeItem("accessToken");
           localStorage.removeItem("user");
-          window.location.href = "/auth/login";
+          // getUser runs on every page load (AuthProvider); for logged-out visitors
+          // just reject so the page renders logged out instead of redirect-looping
+          if (!url.startsWith("/auth/getUser")) {
+            window.location.href = "/auth/login";
+          }
         }
         return Promise.reject(refreshError);
       }
