@@ -9,22 +9,24 @@ export const verifyJwt = asyncHandler(async (req, res, next) => {
     req.headers["authorization"]?.replace("Bearer ", "");
 
   if (!token) {
-    throw new ApiError(404, "No Access Token Found Unauthorized");
+    throw new ApiError(401, "No Access Token Found Unauthorized");
   }
 
+  let decodedToken;
   try {
-    const decodedToken = jwt.verify(token, process.env.ACCESS_TOKEN_SECRET);
-    const user = await User.findById(decodedToken?._id).select(
-      "-password -refreshToken",
-    );
-
-    if (!user) {
-      throw new ApiError(400, "Invalid Token : Unauthorized");
-    }
-
-    req.user = user;
-    next();
-  } catch (error) {
-    throw new ApiError(400, "Invalid Token");
+    decodedToken = jwt.verify(token, process.env.ACCESS_TOKEN_SECRET);
+  } catch {
+    throw new ApiError(401, "Invalid Token");
   }
+
+  const user = await User.findById(decodedToken._id).select(
+    "-password -refreshToken",
+  );
+
+  if (!user) {
+    throw new ApiError(401, "Invalid Token : Unauthorized");
+  }
+
+  req.user = user;
+  next();
 });
