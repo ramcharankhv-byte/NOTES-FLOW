@@ -23,8 +23,8 @@ app.use(secureHeaders);
 app.use(limiter);
 app.use(httpLogger);
 
+// JSON only: no urlencoded parser, so cross-site HTML form posts (classic CSRF) can't send a body
 app.use(express.json());
-app.use(express.urlencoded({ extended: true }));
 app.use(express.static("public"));
 app.use(cookieParser());
 
