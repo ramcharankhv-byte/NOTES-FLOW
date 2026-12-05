@@ -12,6 +12,22 @@ import {
   refreshTokens,
 } from "./auth.service.js";
 
+// In production the frontend (Vercel) and backend (Render) are different sites, so the
+// refresh cookie must be SameSite=None (which requires Secure) or the browser won't send it.
+// Safe since only /refresh-token reads it and CORS stops other sites reading its response.
+// Safari/Brave block cross-site cookies regardless. Use for clearCookie too: clearing a
+// cookie from a cross-site response needs the same attributes or the browser ignores it.
+// A function, not a constant, so NODE_ENV is read at request time (after dotenv has loaded).
+const refreshCookieOptions = () => {
+  const isProduction = process.env.NODE_ENV === "production";
+  return {
+    httpOnly: true,
+    secure: isProduction,
+    sameSite: isProduction ? "none" : "lax",
+    path: "/",
+  };
+};
+
 const registerUser = asyncHandler(async (req, res) => {
   const { username, email, password } = req.body;
 
@@ -21,15 +37,8 @@ const registerUser = asyncHandler(async (req, res) => {
     password,
   );
 
-  const options = {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
-    sameSite: "lax",
-    path: "/",
-  };
-
   return res
-    .cookie("refreshToken", refreshToken, options)
+    .cookie("refreshToken", refreshToken, refreshCookieOptions())
     .status(201)
     .json(
       new ApiResponse(
@@ -48,15 +57,8 @@ const login = asyncHandler(async (req, res) => {
     password,
   );
 
-  const options = {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
-    sameSite: "lax",
-    path: "/",
-  };
-
   return res
-    .cookie("refreshToken", refreshToken, options)
+    .cookie("refreshToken", refreshToken, refreshCookieOptions())
     .status(202)
     .json(
       new ApiResponse(
@@ -80,18 +82,11 @@ const logout = asyncHandler(async (req, res) => {
     },
   );
 
-  const options = {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
-    sameSite: "lax",
-    path: "/",
-  };
-
   return res
     .status(200)
     // accessToken cookie is no longer issued; clear any left over from older versions
-    .clearCookie("accessToken", options)
-    .clearCookie("refreshToken", options)
+    .clearCookie("accessToken", refreshCookieOptions())
+    .clearCookie("refreshToken", refreshCookieOptions())
     .json(new ApiResponse(200, "User Logged Out"));
 });
 
@@ -100,16 +95,9 @@ const refreshAccessToken = asyncHandler(async (req, res) => {
     req.cookies.refreshToken,
   );
 
-  const options = {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
-    sameSite: "lax",
-    path: "/",
-  };
-
   return res
     .status(200)
-    .cookie("refreshToken", refreshToken, options)
+    .cookie("refreshToken", refreshToken, refreshCookieOptions())
     .json(
       new ApiResponse(
         200,
@@ -229,15 +217,7 @@ const googleCallback = asyncHandler(async (req, res) => {
       user.refreshToken = refreshToken;
       await user.save({ validateBeforeSave: false });
 
-      // Set cookies with proper options
-      const cookieOptions = {
-        httpOnly: true,
-        secure: process.env.NODE_ENV === "production",
-        sameSite: "lax",
-        path: "/",
-      };
-
-      res.cookie("refreshToken", refreshToken, cookieOptions);
+      res.cookie("refreshToken", refreshToken, refreshCookieOptions());
 
       // Redirect to callback page with token in URL as backup
       return res.redirect(
@@ -320,15 +300,8 @@ const completeGoogleSignup = asyncHandler(async (req, res) => {
   const loggedInUser = await User.findById(user._id).select(
     "-password -refreshToken",
   );
-  const cookieOptions = {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
-    sameSite: "lax",
-    path: "/",
-  };
-
   return res
-    .cookie("refreshToken", refreshToken, cookieOptions)
+    .cookie("refreshToken", refreshToken, refreshCookieOptions())
     .status(201)
     .json(
       new ApiResponse(
