@@ -1,8 +1,8 @@
-# Notes-Flow 🚀
+# Notes-Flow 
 
 A futuristic, premium SaaS note-taking and workspace management application built with Next.js 16, React Three Fiber, Framer Motion, and Zustand on the frontend, and Express.js with MongoDB on the backend. Experience the future of note-taking with stunning 3D visualizations, glassmorphism design, and smooth animations.
 
-## 🏗️ Full-Stack Architecture
+##  Full-Stack Architecture
 
 Notes-Flow implements a modern full-stack architecture with a clear separation of concerns:
 
@@ -24,52 +24,52 @@ Notes-Flow implements a modern full-stack architecture with a clear separation o
 
 This documentation covers both the frontend implementation details and the backend API workflows that power the application.
 
-## ✨ Features
+##  Features
 
-### 🎨 Design & UX
+###  Design & UX
 - **Glassmorphism UI**: Beautiful frosted glass effect with neon blue accents
 - **Dark Futuristic Theme**: Pure black (#050505) with neon blue (#0084FF) highlights
 - **Smooth Animations**: Framer Motion & GSAP animations throughout the app
 - **Responsive Design**: Fully responsive from mobile to desktop
 - **Premium Aesthetic**: Apple/Linear/Vercel inspired design system
 
-### 🔐 Authentication
+###  Authentication
 - **User Registration**: Sign up with email and password
 - **Secure Login**: Email-based authentication with form validation
 - **Protected Routes**: Dashboard and workspace pages require authentication
 - **User Profiles**: Personalized user information and settings
 
-### 📝 Note Management
+###  Note Management
 - **Create Notes**: Create notes within workspaces
 - **Edit Notes**: Full-featured note editor with live updates
 - **Delete Notes**: Remove notes with confirmation
 - **Note Preview**: See note titles and content snippets in lists
 - **Tag System**: Organize notes with tags
 
-### 📂 Workspaces
+###  Workspaces
 - **Multiple Workspaces**: Create multiple workspaces for different purposes
 - **Workspace Management**: Create, view, and delete workspaces
 - **Workspace Navigation**: Quick access to workspaces from sidebar
 - **Note Organization**: All notes organized by workspace
 
-### 🎯 Dashboard
+###  Dashboard
 - **Dashboard Home**: View all workspaces at a glance
 - **Workspace View**: Browse all notes in a workspace
 - **Quick Stats**: See note counts and creation dates
 - **Sidebar Navigation**: Easy navigation between workspaces
 
-### ⚙️ User Settings
+###  User Settings
 - **Profile Page**: View and manage user profile information
 - **Account Settings**: Access to password management and 2FA
 - **Preferences**: Theme and notification controls
 - **Logout**: Secure logout functionality
 
-### 3️⃣ 3D Components (Ready for Integration)
+### 3️ 3D Components (Ready for Integration)
 - **Particle Field**: Animated particle background
 - **Rotating Cube**: 3D rotating cube visualization
 - **Framework**: React Three Fiber + Drei for 3D graphics
 
-## 🛠 Tech Stack
+##  Tech Stack
 
 ### Frontend
 - **Next.js 16**: Latest React framework with app router
@@ -94,7 +94,7 @@ This documentation covers both the frontend implementation details and the backe
 - **Dark Theme**: Pure black background with neon blue accents
 - **Animations**: Blob animations and scroll reveals
 
-## 🚀 Getting Started
+##  Getting Started
 
 ### Prerequisites
 - Node.js 18+ or Bun
@@ -119,7 +119,7 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000) in your browser to see the app.
 
-## 📋 Project Structure
+##  Project Structure
 
 ```
 notes-flow/
@@ -152,7 +152,7 @@ notes-flow/
 
 ```
 
-## 🎨 Color System
+##  Color System
 
 - **Background**: #050505 (Pure black)
 - **Foreground**: #FFFFFF (White)
@@ -162,7 +162,7 @@ notes-flow/
 - **Muted**: #333333 (Medium gray)
 - **Border**: #1a1a1a (Subtle borders)
 
-## 🔄 User Flows
+## 🔄User Flows
 
 ### Registration & Login
 1. User visits landing page
@@ -185,7 +185,7 @@ notes-flow/
 3. Workspaces accessible from sidebar
 4. Quick view from dashboard home
 
-## 🌟 Key Features Implemented
+##  Key Features Implemented
 
 ✅ Landing page with hero section  
 ✅ Authentication (signup/login)  
@@ -200,7 +200,7 @@ notes-flow/
 ✅ Protected routes  
 ✅ Mock data system  
 
-## 📈 Future Enhancements
+##  Future Enhancements
 
 - Integrate 3D scenes into dashboard
 - Real database integration (Supabase/Neon)
@@ -215,7 +215,7 @@ notes-flow/
 - Dark/Light theme toggle
 - Multi-language support
 
-## 🎯 Next Steps
+##  Next Steps
 
 1. **Backend Integration**: Connect to Supabase or Neon for persistent data
 2. **3D Visualizations**: Integrate 3D scenes into dashboard
@@ -224,7 +224,7 @@ notes-flow/
 5. **Mobile App**: React Native version
 6. **Deployment**: Deploy to Vercel
 
-## 📦 Dependencies
+##  Dependencies
 
 ```json
 {
@@ -245,7 +245,7 @@ notes-flow/
 }
 ```
 
-## 🚀 Deployment
+##  Deployment
 
 ### Deploy to Vercel
 
@@ -255,7 +255,7 @@ vercel deploy
 
 The app is optimized for Vercel and uses Next.js 16 best practices.
 
-## 📝 Notes
+##  Notes
 
 - All data is currently mock/local (in Zustand stores)
 - Authentication redirects work properly
@@ -263,7 +263,7 @@ The app is optimized for Vercel and uses Next.js 16 best practices.
 - The app uses localStorage implicitly through Zustand
 - For production, integrate with a real backend
 
-## 🎓 Learning Resources
+##  Learning Resources
 
 - [Next.js 16 Docs](https://nextjs.org/docs)
 - [React Three Fiber](https://docs.pmnd.rs/react-three-fiber/)
@@ -275,9 +275,9 @@ The app is optimized for Vercel and uses Next.js 16 best practices.
 - [JSON Web Tokens](https://jwt.io/)
 - [Google OAuth 2.0](https://developers.google.com/identity/protocols/oauth2)
 
-## 🔧 Backend Architecture & API Workflows
+##  Backend Architecture & API Workflows
 
-### 📂 Backend Structure
+###  Backend Structure
 
 The backend follows a modular MVC-like structure:
 
@@ -297,7 +297,7 @@ BACKEND/
 └── .env               # Environment variables
 ```
 
-### 🔐 Authentication System
+###  Authentication System
 
 The backend implements a robust JWT-based authentication system with:
 
@@ -320,7 +320,7 @@ The backend implements a robust JWT-based authentication system with:
    - Protection against common vulnerabilities (XSS, CSRF via cookies)
    - Input validation and sanitization
 
-### 📝 Core API Workflows
+###  Core API Workflows
 
 Based on the PRD documentation, here are the key backend workflows:
 
@@ -357,7 +357,7 @@ Based on the PRD documentation, here are the key backend workflows:
 - **PATCH `/api/v1/tasks/:taskId/assign`**: Reassign task to different user
 - **DELETE `/api/v1/tasks/:taskId`**: Delete task
 
-### 🗄️ Data Models
+###  Data Models
 
 #### User Model
 - `username`: Unique, lowercase username
@@ -389,7 +389,7 @@ Based on the PRD documentation, here are the key backend workflows:
 - `createdBy`: Reference to User (creator)
 - `createdAt/updatedAt`: Timestamps
 
-### 🔄 Development Workflow
+###  Development Workflow
 
 1. **Backend Setup**:
    ```bash
@@ -422,7 +422,7 @@ Based on the PRD documentation, here are the key backend workflows:
    - Error responses follow consistent format with status codes and messages
    - Successful responses include data payloads and status information
 
-### ⚡ Key Features Implemented
+###  Key Features Implemented
 
 ✅ **Complete Authentication System** (local + Google OAuth)  
 ✅ **Workspace CRUD Operations** with member management  
@@ -435,7 +435,7 @@ Based on the PRD documentation, here are the key backend workflows:
 ✅ **Modular, Maintainable Code Structure**  
 
 
-## 📄 License
+##  License
 
 MIT - Feel free to use this project as a template or learning resource.
 
